@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+const { entry } = Astro.props as { entry: CollectionEntry<"products"> };
+
+const img = entry.data.coverImage ?? null;
+const productHref = `/products/${entry.data.slug}/`;
+const price = entry.data.price ?? null;
+const badge = entry.data.badge ?? null;
+const tagline = entry.data.tagline ?? null;
+const roastLevel = entry.data.roastLevel ?? null;
+const format = entry.data.format ?? null;
+const flavorProfile = entry.data.flavorProfile?.slice(0, 3) ?? [];
+---
+
+<a
+  href={productHref}
+  class="card-hover group block overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+>
+  <div class="relative aspect-[4/5] w-full bg-slate-100 overflow-hidden">
+    {img ? (
+      <img
+        src={img}
+        alt={entry.data.coverAlt || entry.data.title}
+        class="card-image h-full w-full object-cover"
+        loading="lazy"
+      />
+    ) : (
+      <div class="h-full w-full bg-gradient-to-br from-stone-200 via-white to-stone-100" />
+    )}
+
+    <div class="card-overlay"></div>
+  </div>
+
+  <div class="p-5">
+    {badge && (
+      <p class="text-xs uppercase tracking-[0.18em] text-slate-500 font-semibold mb-2">
+        {badge}
+      </p>
+    )}
+
+    <h3 class="text-base font-semibold leading-snug tracking-tight text-slate-900">
+      {entry.data.title}
+    </h3>
+
+    {tagline && (
+      <p class="mt-2 text-sm text-slate-600">
+        {tagline}
+      </p>
+    )}
+
+    <div class="mt-3 text-sm text-slate-600 flex flex-wrap gap-2">
+      {roastLevel && <span>{roastLevel} Roast</span>}
+      {format && <span>• {format}</span>}
+      {price && <span>• {price}</span>}
+    </div>
+
+    <p class="mt-3 text-sm text-slate-700 line-clamp-2">
+      {entry.data.description || "Built for consistency, focus, and better routines."}
+    </p>
+
+    {flavorProfile.length ? (
+      <div class="mt-4 flex flex-wrap gap-2">
+        {flavorProfile.map((item) => (
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
+            {item}
+          </span>
+        ))}
+      </div>
+    ) : null}
+  </div>
+</a>

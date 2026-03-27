@@ -1,15 +1,41 @@
 /* ============================= */
+/* ROOT / BRAND TOKENS */
+/* ============================= */
+
+:root {
+  --color-espresso: #2b1e1a;
+  --color-cream: #f5efe8;
+  --color-taupe: #c8b6a6;
+  --color-gold: #c89b3c;
+  --color-ink: #1a1a1a;
+  --color-line: #e7ded4;
+  --color-white: #ffffff;
+  --shadow-soft: 0 10px 30px rgba(17, 17, 17, 0.06);
+  --shadow-medium: 0 16px 40px rgba(17, 17, 17, 0.1);
+}
+
+/* ============================= */
 /* BASE */
 /* ============================= */
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #f9fafb;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 a {
-  transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
   text-decoration: none;
 }
 
@@ -34,7 +60,7 @@ img {
 }
 
 .nav-link:hover {
-  color: #0ab3a3; /* tiffany */
+  color: var(--color-espresso);
 }
 
 .nav-link::after {
@@ -44,7 +70,7 @@ img {
   bottom: -6px;
   width: 0%;
   height: 2px;
-  background: #0ab3a3;
+  background: var(--color-gold);
   transition: width 0.25s ease;
 }
 
@@ -56,12 +82,30 @@ img {
 /* IMAGE SYSTEM */
 /* ============================= */
 
+.product-image,
+.product-image-sm {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-white);
+}
+
+.product-image img,
+.product-image-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* backwards-safe if old classes still exist */
 .recipe-image,
 .recipe-image-sm {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 1rem;
+  background: var(--color-white);
 }
 
 .recipe-image img,
@@ -72,7 +116,7 @@ img {
 }
 
 /* ============================= */
-/* CARD SYSTEM (GLOBAL UI ENGINE) */
+/* CARD SYSTEM */
 /* ============================= */
 
 .card-hover {
@@ -80,12 +124,14 @@ img {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
-    opacity 0.3s ease;
+    opacity 0.3s ease,
+    border-color 0.3s ease;
   will-change: transform;
 }
 
 .card-hover:hover {
-  transform: translateY(-6px) scale(1.02);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-medium);
 }
 
 .card-image {
@@ -93,7 +139,7 @@ img {
 }
 
 .card-hover:hover .card-image {
-  transform: scale(1.08);
+  transform: scale(1.05);
 }
 
 .card-overlay {
@@ -105,7 +151,7 @@ img {
 }
 
 .card-hover:hover .card-overlay {
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(17, 17, 17, 0.05);
 }
 
 /* ============================= */
@@ -117,16 +163,39 @@ img {
     transform 0.25s ease,
     box-shadow 0.25s ease,
     background-color 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .button-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.button-primary {
+  background: var(--color-espresso);
+  color: var(--color-white);
+  border: 1px solid var(--color-espresso);
+}
+
+.button-primary:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--color-espresso);
+  border: 1px solid var(--color-line);
+}
+
+.button-secondary:hover {
+  background: var(--color-white);
+  border-color: var(--color-taupe);
 }
 
 /* ============================= */
-/* IMAGE HOVER (GLOBAL) */
+/* IMAGE HOVER */
 /* ============================= */
 
 .img-hover {
@@ -138,7 +207,7 @@ img {
 }
 
 .img-hover:hover img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 /* ============================= */
@@ -150,11 +219,43 @@ img {
 }
 
 .link-hover:hover {
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 /* ============================= */
-/* SECTION FADE-IN (OPTIONAL) */
+/* SECTION UTILITIES */
+/* ============================= */
+
+.section-shell {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.section-muted {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(231, 222, 212, 0.85);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7a6a5e;
+}
+
+.spec-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: #5f534a;
+  font-size: 0.95rem;
+}
+
+/* ============================= */
+/* OPTIONAL FADE-IN */
 /* ============================= */
 
 .fade-in {
@@ -173,20 +274,13 @@ img {
 }
 
 /* ============================= */
-/* FOCUS STATES (ACCESSIBILITY) */
+/* FOCUS STATES */
 /* ============================= */
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #111827;
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
-}
-
-/* ============================= */
-/* SCROLL SMOOTHING */
-/* ============================= */
-
-html {
-  scroll-behavior: smooth;
 }

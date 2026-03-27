@@ -6,35 +6,48 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        brand: {
+          espresso: '#2B1E1A',
+          cream: '#F5EFE8',
+          taupe: '#C8B6A6',
+          gold: '#C89B3C',
+          ink: '#1A1A1A',
+          line: '#E7DED4',
+          white: '#FFFFFF',
+        },
         hero: {
-          bg: '#00B890',        // Main vibrant teal for solid stripes
-          text: '#D6FFF7',      // Light mint text for contrast
-          faded: 'rgba(0, 184, 144, 0.4)',  // 40% opacity version for light/faded stripes
-          dark: '#008C70',      // Darker hover/active shade
-          light: '#3FFFD9',     // Lighter tint for subtle accents
+          bg: '#F5EFE8',
+          text: '#2B1E1A',
+          faded: 'rgba(245, 239, 232, 0.7)',
+          dark: '#EDE3D8',
+          light: '#FCF8F4',
         },
-        tiffany: {
-          DEFAULT: '#00B890',
-          dark: '#008C70',
-          light: '#D6FFF7',
-        },
-        crave: {
-          gray: '#F8FAFC',
-          dark: '#1E293B',
+        brew: {
+          bg: '#F8F3ED',
+          dark: '#2B1E1A',
+          muted: '#7A6A5E',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: [
+          'Inter',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif'
+        ],
         heading: ['Playfair Display', 'Georgia', 'serif'],
       },
       boxShadow: {
-        'soft': '0 4px 20px rgba(0, 184, 144, 0.15)',
-        'card': '0 10px 25px rgba(0, 0, 0, 0.08)',
-        'hover': '0 20px 40px rgba(0, 184, 144, 0.25)',
+        soft: '0 10px 30px rgba(17, 17, 17, 0.06)',
+        card: '0 16px 40px rgba(17, 17, 17, 0.08)',
+        hover: '0 18px 45px rgba(17, 17, 17, 0.12)',
       },
       transitionProperty: {
-        'height': 'height',
-        'spacing': 'margin, padding',
+        height: 'height',
+        spacing: 'margin, padding',
       },
     },
   },

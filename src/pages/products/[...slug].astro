@@ -1,0 +1,130 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { render } from 'astro:content';
+import "../../styles/global.css";
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+
+  return products.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+if (!entry || !entry.data.slug) {
+  return Astro.redirect('/404');
+}
+
+const { Content } = await render(entry);
+
+const {
+  title,
+  description,
+  coverImage,
+  coverAlt,
+  price,
+  weight,
+  format,
+  roastLevel,
+  flavorProfile,
+  bestFor,
+  brewMethods,
+  tagline,
+  shopLink
+} = entry.data;
+---
+
+<BaseLayout
+  title={`${title} | Brewtally`}
+  description={description}
+  image={coverImage}
+  canonical={`/products/${entry.data.slug}`}
+>
+  <section class="max-w-5xl mx-auto py-10 px-4 md:px-6">
+
+    <h1 class="text-4xl md:text-5xl font-heading font-bold text-gray-900 mb-4">
+      {title}
+    </h1>
+
+    {tagline && (
+      <p class="text-lg text-gray-600 mb-4">{tagline}</p>
+    )}
+
+    {description && (
+      <p class="text-lg text-gray-700 mb-6 max-w-2xl">
+        {description}
+      </p>
+    )}
+
+    {coverImage && (
+      <div class="mb-10 max-w-xl">
+        <img
+          src={coverImage}
+          alt={coverAlt || title}
+          class="w-full rounded-xl shadow"
+        />
+      </div>
+    )}
+
+    <div class="mb-8">
+      {price && <p class="text-2xl font-bold mb-2">{price}</p>}
+
+      {shopLink && (
+        <a
+          href={shopLink}
+          class="inline-block bg-black text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition"
+        >
+          Shop Now
+        </a>
+      )}
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+      <div>
+        <h3 class="text-xl font-bold mb-3">Details</h3>
+
+        <ul class="space-y-2 text-gray-700">
+          {roastLevel && <li><strong>Roast:</strong> {roastLevel}</li>}
+          {format && <li><strong>Format:</strong> {format}</li>}
+          {weight && <li><strong>Weight:</strong> {weight}</li>}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-bold mb-3">Best For</h3>
+
+        {bestFor && (
+          <ul class="list-disc pl-5 space-y-2 text-gray-700">
+            {bestFor.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+      </div>
+
+    </div>
+
+    {flavorProfile && (
+      <div class="mt-10">
+        <h3 class="text-xl font-bold mb-3">Flavor Profile</h3>
+        <p class="text-gray-700">{flavorProfile.join(', ')}</p>
+      </div>
+    )}
+
+    {brewMethods && (
+      <div class="mt-10">
+        <h3 class="text-xl font-bold mb-3">Brew Methods</h3>
+        <p class="text-gray-700">{brewMethods.join(', ')}</p>
+      </div>
+    )}
+
+    <section class="prose mt-12">
+      <Content />
+    </section>
+
+  </section>
+</BaseLayout>

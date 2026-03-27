@@ -5,7 +5,7 @@ import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.cravesmart.recipes',
+  site: 'https://www.brewtally.com',
   adapter: vercel(),
   integrations: [tailwind(), mdx(), sitemap()],
 });

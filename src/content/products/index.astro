@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allProducts = await getCollection('products');
+
+const liveProducts = allProducts
+  .filter((product) => product.data.verdict === 'Works')
+  .sort((a, b) => (b.data.homepagePriority || 0) - (a.data.homepagePriority || 0));
+---
+
+<BaseLayout
+  title="Shop Brewtally"
+  description="Shop Brewtally coffee built for people who take improvement seriously."
+>
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-heading font-bold text-gray-900 mb-4">
+        Shop Brewtally
+      </h1>
+      <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+        Coffee built for consistency, focus, and better daily routines.
+      </p>
+    </div>
+
+    {liveProducts.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {liveProducts.map((product) => (
+          <a
+            href={`/products/${product.data.slug}`}
+            class="card-hover block rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl"
+          >
+            {product.data.coverImage && (
+              <img
+                src={product.data.coverImage}
+                alt={product.data.coverAlt || product.data.title}
+                class="card-image w-full h-72 object-cover"
+              />
+            )}
+
+            <div class="p-5">
+              {product.data.badge && (
+                <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">
+                  {product.data.badge}
+                </p>
+              )}
+
+              <h2 class="text-2xl font-bold text-gray-900 mb-2">
+                {product.data.title}
+              </h2>
+
+              {product.data.tagline && (
+                <p class="text-sm text-gray-600 mb-3">
+                  {product.data.tagline}
+                </p>
+              )}
+
+              {product.data.description && (
+                <p class="text-sm text-gray-700 mb-4 line-clamp-3">
+                  {product.data.description}
+                </p>
+              )}
+
+              <div class="flex items-center justify-between gap-4">
+                {product.data.price && (
+                  <span class="text-lg font-bold text-gray-900">
+                    {product.data.price}
+                  </span>
+                )}
+
+                <span class="inline-flex items-center rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900">
+                  View Product
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-16">
+        <p class="text-xl text-gray-600">
+          Products coming soon.
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>
